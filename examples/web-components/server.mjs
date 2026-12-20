@@ -10,6 +10,7 @@ import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/
 import { CallToolRequestSchema, ListToolsRequestSchema } from '@modelcontextprotocol/sdk/types.js';
 import { BOOK_TOOLS, SEARCH_BOOKS, searchBooks } from './catalog.mjs';
 import { prepareMcp } from './cors.mjs';
+import { answerServerError } from './serverError.mjs';
 
 const PORT = 7107;
 // The sites that may call this server from another origin, separated by commas, or *. Empty while the page and the
@@ -56,6 +57,6 @@ createServer((request, response) => {
   const handled = pathname === '/api/mcp' ? handleMcp(request, response) : handlePage(response);
   handled.catch((error) => {
     console.error(error);
-    response.writeHead(500).end();
+    answerServerError(response);
   });
 }).listen(PORT, () => console.log(`Bookshop on http://localhost:${PORT}`));
